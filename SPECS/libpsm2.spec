@@ -1,16 +1,15 @@
 Summary: Intel PSM Libraries
 Name: libpsm2
-Version: 10.3.58
+Version: 11.2.78
 Release: 1%{?dist}
 License: GPLv2 or BSD
 URL: https://github.com/01org/opa-psm2
 # Source tarball obtained by:
 # git clone https://github.com/01org/opa-psm2
 # cd opa-psm2
-# # Latest commit id is 0f9213e7af8d32c291d4657ff4a3279918de1e60.
+# # Latest commit id is 816c0dbdf911dba097dcbb09f023c5113713c33e.
 # make dist
 Source0: %{name}-%{version}.tar.gz
-Patch1: extend-fdesc-array.patch
 BuildRequires: kernel-headers >= 3.10.0-455
 BuildRequires: gcc
 BuildRequires: libuuid-devel
@@ -53,7 +52,6 @@ LD_LIBRARY_PATH=%{_libdir}/psm2-compat
 %prep
 %setup -q
 find . -type f -iname '*.[ch]' -exec chmod a-x '{}' ';'
-%patch1
 
 %build
 CFLAGS="%{optflags}" make %{?_smp_mflags}
@@ -87,6 +85,10 @@ rm -f %{buildroot}%{_libdir}/*.a
 
 
 %changelog
+* Thu Jan 31 2019 Honggang Li <honli@redhat.com> - 11.2.78-1
+- Rebase to latest upstream release PSM2_11.2.78
+- Resolves: bz1637248
+
 * Wed Jun 20 2018 Honggang Li <honli@redhat.com> - 10.3.58-1
 - Rebase to latest upstream release PSM2_10.3.58
 - Resolves: bz1483573
