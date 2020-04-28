@@ -1,6 +1,6 @@
-From 1def43055d3563ecfeddaa8881f3d910e7fd55a5 Mon Sep 17 00:00:00 2001
+From 22dcbe8897b4f3a4e42a606c26dd69f0239ae424 Mon Sep 17 00:00:00 2001
 From: Honggang Li <honli@redhat.com>
-Date: Mon, 24 Sep 2018 17:04:16 +0800
+Date: Tue, 29 Oct 2019 16:16:22 +0800
 Subject: [PATCH] temporally replace '-g3' with default '-g'
 
 rpm debugedit might corrupt the debug file strings when source files
@@ -18,10 +18,10 @@ Signed-off-by: Honggang Li <honli@redhat.com>
  2 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/buildflags.mak b/buildflags.mak
-index f59958c..633a010 100644
+index 10ec288..4c597e1 100644
 --- a/buildflags.mak
 +++ b/buildflags.mak
-@@ -147,9 +147,9 @@ ifneq (,${HFI_BRAKE_DEBUG})
+@@ -163,9 +163,9 @@ ifneq (,${HFI_BRAKE_DEBUG})
    BASECFLAGS += -DHFI_BRAKE_DEBUG
  endif
  ifneq (,${PSM_DEBUG})
@@ -33,9 +33,9 @@ index f59958c..633a010 100644
  endif
  ifneq (,${PSM_COVERAGE}) # This check must come after PSM_DEBUG to override optimization setting
    BASECFLAGS += -O -fprofile-arcs -ftest-coverage
-@@ -185,7 +185,7 @@ else
-   BASECFLAGS += -DNVALGRIND
- endif
+@@ -196,7 +196,7 @@ endif
+ 
+ BASECFLAGS += -fpic -fPIC -D_GNU_SOURCE
  
 -ASFLAGS += -g3 -fpic
 +ASFLAGS += -g -fpic
@@ -60,5 +60,5 @@ index b448e4e..ab501d5 100644
  else
  	ifeq (${CCARCH},gcc)
 -- 
-2.14.4
+2.21.0
 

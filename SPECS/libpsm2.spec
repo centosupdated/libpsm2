@@ -52,19 +52,18 @@
 #
 Summary: Intel PSM Libraries
 Name: libpsm2
-Version: 10.3.58
-Release: 2%{?dist}
+Version: 11.2.86
+Release: 1%{?dist}
 License: BSD or GPLv2
-URL: https://github.com/01org/opa-psm2/
+URL: https://github.com/intel/opa-psm2
 
 # The tarball can be created by:
-# git clone https://github.com/01org/opa-psm2
+# git clone https://github.com/intel/opa-psm2.git
 # cd opa-psm2
-# git checkout 0f9213e7af8d32c291d4657ff4a3279918de1e60
+# git checkout 4f0ad8cf4d6b44fcce5f745e946a056659ba54c0
 # make dist
 Source0: %{name}-%{version}.tar.gz
-Patch1:  extend-fdesc-array.patch
-Patch2:  0001-temporally-replace-g3-with-default-g.patch
+Patch1:  0001-temporally-replace-g3-with-default-g.patch
 
 # The OPA product is supported on x86 64 only:
 ExclusiveArch: x86_64
@@ -103,8 +102,7 @@ Support for MPIs linked with PSM versions < 2
 
 %prep
 %setup -q
-%patch1 -p0
-%patch2 -p1
+%patch1 -p1
 
 %build
 %{set_build_flags}
@@ -145,6 +143,10 @@ rm -f %{buildroot}%{_libdir}/*.a
 %endif
 
 %changelog
+* Tue Oct 29 2019 Honggang Li <honli@redhat.com> - 11.2.86-1
+- Rebase to latest upstream release 11.2.86
+- Resolves: bz1719681
+
 * Mon Sep 24 2018 Honggang Li <honli@redhat.com> - 10.3.58-2
 - Fix corrupted libpsm2 debuginfo file
 - Resolves: bz1630766
