@@ -52,19 +52,17 @@
 #
 Summary: Intel PSM Libraries
 Name: libpsm2
-Version: 11.2.185
-Release: 2%{?dist}
+Version: 11.2.206
+Release: 1%{?dist}
 License: BSD or GPLv2
 URL: https://github.com/cornelisnetworks/opa-psm2/
 
 # The tarball can be created by:
 # git clone https://github.com/cornelisnetworks/opa-psm2.git
 # cd opa-psm2
-# git checkout 7a33bedc4bb3dff4e57c00293a2d70890db4d983
+# git checkout c3a7d9468d5623c0164b783346bada8664a9a2c9
 # make dist
 Source0: %{name}-%{version}.tar.gz
-Patch2: %{name}-gcc11.patch
-Patch3: 0001-README-add-section-about-OMPI-4.1.x-OFI-BTL-and-high.patch
 
 # The OPA product is supported on x86_64 only:
 ExclusiveArch: x86_64
@@ -104,8 +102,6 @@ Support for MPIs linked with PSM versions < 2
 
 %prep
 %setup -q
-%patch2 -p1
-%patch3 -p1
 
 %build
 %{set_build_flags}
@@ -151,6 +147,10 @@ rm -f %{buildroot}%{_libdir}/*.a
 %endif
 
 %changelog
+* Tue Dec 07 2021 Honggang Li <honli@redhat.com> - 11.2.206-1
+- Rebase to latest upstream release PSM2_11.2.206
+- Resolves: rhbz#2015389
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 11.2.185-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
